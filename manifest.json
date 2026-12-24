@@ -1,0 +1,11 @@
+{
+  "id": "image-localizer",
+  "name": "Image Localizer",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Download remote images in Markdown files and convert links to local paths",
+  "author": "Trae AI",
+  "authorUrl": "",
+  "fundingUrl": "",
+  "isDesktopOnly": false
+}

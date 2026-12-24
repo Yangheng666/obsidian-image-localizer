@@ -1,0 +1,12 @@
+# 插件运行时用户配置，不进仓库
+data.json
+
+# 构建与依赖
+node_modules/
+dist/
+*.bak
+*.bak-*
+
+# 系统文件
+.DS_Store
+Thumbs.db
