@@ -28,3 +28,9 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 - [ ] 补齐 TypeScript 源码与构建脚本（esbuild / npm scripts）
 - [ ] 补充使用说明与截图
 - [ ] 增加 LICENSE
+
+## 发行版
+
+- [v1.0.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.0.0)：发布三件套 `manifest.json`、`main.js`、`styles.css`。
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
