@@ -1,6 +1,6 @@
 # Image Localizer 使用说明
 
-> 适用版本：`1.1.0` · 插件 ID：`image-localizer` · 原作者：Trae AI
+> 适用版本：`1.1.0` · 插件 ID：`image-localizer` · 作者：Yangheng666
 > 功能：管理 Obsidian 笔记中的图片——网络图片本地化、智能重命名、清理未使用图片、检测重复图片、Markdown 内部链接转 Wiki 链接。
 
 ## 1. 安装

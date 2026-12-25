@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "keywords": ["obsidian", "obsidian-plugin", "images"],
-  "author": "Trae AI",
+  "author": "Yangheng666",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.0.0",
