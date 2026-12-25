@@ -45,6 +45,7 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 
 ## 发行版
 
+- [v1.1.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.1.0)：TS 源码与 esbuild 构建工程化，修复 `cachedRead` 缺少 `await` 的引用漏判问题。
 - [v1.0.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.0.0)：发布三件套 `manifest.json`、`main.js`、`styles.css`。
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
