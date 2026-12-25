@@ -37,11 +37,26 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 
 然后在 Obsidian「设置 → 第三方插件」中启用 **Image Localizer**。
 
+## 使用说明
+
+完整功能、设置项与安全建议见 [使用说明](docs/USAGE.md)。
+
+| 操作面板 | 设置页 |
+| --- | --- |
+| ![操作面板预览](docs/images/panel-preview.png) | ![设置页预览](docs/images/settings-preview.png) |
+
+> 以上两张预览图由插件真实 `styles.css` 与界面文案渲染生成，非 Obsidian 实机截图。
+
+## 许可证
+
+[MIT](LICENSE)（保留原作者 Trae AI 署名）。
+
 ## 后续计划
 
 - [x] 补齐 TypeScript 源码与构建脚本（esbuild / npm scripts）
-- [ ] 补充使用说明与截图
-- [ ] 增加 LICENSE
+- [x] 补充使用说明与界面预览图
+- [x] 增加 LICENSE
+- [ ] 补充 Obsidian 实机截图
 
 ## 发行版
 
