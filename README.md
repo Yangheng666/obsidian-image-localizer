@@ -2,7 +2,7 @@
 
 > Download remote images in Markdown files and convert links to local paths.
 
-Obsidian 插件，原版本 `1.0.0`，原作者 **Trae AI**（原 `manifest.json` 中 `authorUrl` 为空）。
+Obsidian 插件，作者 **Yangheng666（杨衡）**。
 
 ## 项目结构
 
@@ -49,7 +49,7 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 
 ## 许可证
 
-[MIT](LICENSE)（保留原作者 Trae AI 署名）。
+[MIT](LICENSE)（版权归 Yangheng666）。
 
 ## 后续计划
 
