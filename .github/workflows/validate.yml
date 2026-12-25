@@ -30,3 +30,14 @@ jobs:
                   sys.exit("missing required asset: " + filename)
           print(f"OK: {manifest['id']} v{manifest['version']}")
           PY
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build and verify committed bundle
+        run: |
+          npm run build
+          git diff --exit-code -- main.js

@@ -4,15 +4,29 @@
 
 Obsidian 插件，原版本 `1.0.0`，原作者 **Trae AI**（原 `manifest.json` 中 `authorUrl` 为空）。
 
-## 当前状态
-
-本仓库保存的是从本地 Obsidian Vault 中导出的**已编译插件产物**：
+## 项目结构
 
 - `manifest.json` — 插件元数据（`id: image-localizer`，`minAppVersion: 0.15.0`，`isDesktopOnly: false`）
-- `main.js` — 已编译的主脚本
+- `src/` — TypeScript 源码（从原编译产物还原）：
+  - `src/types.ts` — 设置项与数据类型
+  - `src/settings.ts` — 设置页
+  - `src/main.ts` — 插件主体（扫描、下载、重命名、清理、去重、链接转换、浮动面板）
+- `esbuild.config.mjs` — 构建脚本，输出 CommonJS `main.js`（直接 `module.exports = PluginClass`，符合 Obsidian 加载约定）
+- `main.js` — 构建产物（随仓库提交，供直接安装与 Release 使用）
 - `styles.css` — 样式
 
 `data.json` 是个人配置，按 `.gitignore` 不纳入版本控制。
+
+## 本地开发
+
+```bash
+npm install
+npm run typecheck   # TypeScript 类型检查
+npm run build       # 生成 main.js
+npm run dev         # 监听 src/ 变化并自动重新构建
+```
+
+修改 `src/` 后运行 `npm run build`，再把 `manifest.json`、`main.js`、`styles.css` 复制到 `<Vault>/.obsidian/plugins/image-localizer/` 即可在 Obsidian 中重载生效。CI 会在每次 PR 上校验类型、构建产物与 `main.js` 一致。
 
 ## 安装到 Obsidian
 
@@ -25,7 +39,7 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 
 ## 后续计划
 
-- [ ] 补齐 TypeScript 源码与构建脚本（esbuild / npm scripts）
+- [x] 补齐 TypeScript 源码与构建脚本（esbuild / npm scripts）
 - [ ] 补充使用说明与截图
 - [ ] 增加 LICENSE
 
