@@ -10,7 +10,7 @@ Obsidian 桌面插件，作者 **Yangheng666（杨衡）**。
 
 ## 项目结构
 
-- `manifest.json` — 插件元数据（`id: image-localizer`，`minAppVersion: 0.15.0`，`isDesktopOnly: true`）
+- `manifest.json` — 插件元数据（`id: image-localizer`，`minAppVersion: 1.6.6`，`isDesktopOnly: true`）
 - `src/` — TypeScript 源码（从原编译产物还原）：
   - `src/types.ts` — 设置项与数据类型
   - `src/settings.ts` — 设置页
@@ -64,6 +64,7 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 
 ## 发行版
 
+- [1.1.3](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/1.1.3)：修复社区审核 Error：内联样式改用 `setCssStyles`，`minAppVersion` 提升到 1.6.6（`Vault.createFolder` 需要 1.4.0+）。
 - [1.1.2](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/1.1.2)：README 增加英文概览，满足社区目录英文描述要求。
 - [1.1.1](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/1.1.1)：合规修复：Release tag 与 manifest 版本对齐、标记桌面端、移除空 `fundingUrl` / 调试日志 / `innerHTML`，并补充 `versions.json`。
 - [v1.1.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.1.0)：TS 源码与 esbuild 构建工程化，修复 `cachedRead` 缺少 `await` 的引用漏判问题。

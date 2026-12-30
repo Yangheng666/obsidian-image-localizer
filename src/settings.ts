@@ -17,8 +17,8 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
         
         // 功能说明
         const descDiv = containerEl.createDiv('setting-item-description');
-        descDiv.style.marginBottom = '20px';
-        descDiv.style.lineHeight = '1.6';
+        descDiv.setCssStyles({ marginBottom: '20px' });
+        descDiv.setCssStyles({ lineHeight: '1.6' });
         descDiv.createEl('p', {
             text: '管理笔记中的图片：扫描并下载网络图片到本地附件，支持智能重命名、清理未使用图片和检测重复图片。'
         });
@@ -64,17 +64,17 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
             cls: 'setting-item-description',
             text: '添加需要智能重命名的文件夹，可设置是否包含子文件夹。留空则默认使用附件文件夹。'
         });
-        renameFoldersDesc.style.marginBottom = '12px';
+        renameFoldersDesc.setCssStyles({ marginBottom: '12px' });
         
         const renameFoldersContainer = containerEl.createDiv('rename-folders-container');
-        renameFoldersContainer.style.marginBottom = '20px';
+        renameFoldersContainer.setCssStyles({ marginBottom: '20px' });
         
         // 渲染已添加的文件夹列表
         this.renderRenameFoldersList(renameFoldersContainer);
         
         // 添加新文件夹按钮
         const addBtn = containerEl.createEl('button', { text: '+ 添加文件夹' });
-        addBtn.style.marginBottom = '20px';
+        addBtn.setCssStyles({ marginBottom: '20px' });
         addBtn.addEventListener('click', () => {
             this.plugin.settings.renameFolders.push({
                 path: '',
@@ -136,26 +136,26 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
         
         folders.forEach((folder, index) => {
             const itemDiv = container.createDiv('rename-folder-item');
-            itemDiv.style.display = 'flex';
-            itemDiv.style.alignItems = 'center';
-            itemDiv.style.gap = '8px';
-            itemDiv.style.marginBottom = '8px';
-            itemDiv.style.padding = '8px';
-            itemDiv.style.border = '1px solid var(--background-modifier-border)';
-            itemDiv.style.borderRadius = '4px';
-            itemDiv.style.backgroundColor = 'var(--background-primary-alt)';
+            itemDiv.setCssStyles({ display: 'flex' });
+            itemDiv.setCssStyles({ alignItems: 'center' });
+            itemDiv.setCssStyles({ gap: '8px' });
+            itemDiv.setCssStyles({ marginBottom: '8px' });
+            itemDiv.setCssStyles({ padding: '8px' });
+            itemDiv.setCssStyles({ border: '1px solid var(--background-modifier-border)' });
+            itemDiv.setCssStyles({ borderRadius: '4px' });
+            itemDiv.setCssStyles({ backgroundColor: 'var(--background-primary-alt)' });
             
             // 序号
             const indexSpan = itemDiv.createEl('span', { text: `${index + 1}.` });
-            indexSpan.style.minWidth = '24px';
-            indexSpan.style.fontWeight = 'bold';
+            indexSpan.setCssStyles({ minWidth: '24px' });
+            indexSpan.setCssStyles({ fontWeight: 'bold' });
             
             // 路径输入框
             const pathInput = itemDiv.createEl('input', {
                 type: 'text',
                 placeholder: '文件夹路径，如：附件/图片'
             });
-            pathInput.style.flex = '1';
+            pathInput.setCssStyles({ flex: '1' });
             pathInput.value = folder.path || '';
             pathInput.addEventListener('change', async () => {
                 this.plugin.settings.renameFolders[index].path = pathInput.value.trim();
@@ -167,12 +167,12 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
                 text: '包含子文件夹',
                 cls: 'setting-item-description'
             });
-            subfolderLabel.style.fontSize = '12px';
-            subfolderLabel.style.whiteSpace = 'nowrap';
-            subfolderLabel.style.cursor = 'pointer';
-            subfolderLabel.style.display = 'flex';
-            subfolderLabel.style.alignItems = 'center';
-            subfolderLabel.style.gap = '4px';
+            subfolderLabel.setCssStyles({ fontSize: '12px' });
+            subfolderLabel.setCssStyles({ whiteSpace: 'nowrap' });
+            subfolderLabel.setCssStyles({ cursor: 'pointer' });
+            subfolderLabel.setCssStyles({ display: 'flex' });
+            subfolderLabel.setCssStyles({ alignItems: 'center' });
+            subfolderLabel.setCssStyles({ gap: '4px' });
             
             const subfolderToggle = itemDiv.createEl('input', { type: 'checkbox' });
             subfolderToggle.checked = folder.includeSubfolders !== false;
@@ -184,7 +184,7 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
             
             // 删除按钮
             const deleteBtn = itemDiv.createEl('button', { text: '删除' });
-            deleteBtn.style.marginLeft = '4px';
+            deleteBtn.setCssStyles({ marginLeft: '4px' });
             deleteBtn.addEventListener('click', async () => {
                 this.plugin.settings.renameFolders.splice(index, 1);
                 await this.plugin.saveSettings();

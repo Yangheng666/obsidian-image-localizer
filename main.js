@@ -49,8 +49,8 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     const descDiv = containerEl.createDiv("setting-item-description");
-    descDiv.style.marginBottom = "20px";
-    descDiv.style.lineHeight = "1.6";
+    descDiv.setCssStyles({ marginBottom: "20px" });
+    descDiv.setCssStyles({ lineHeight: "1.6" });
     descDiv.createEl("p", {
       text: "\u7BA1\u7406\u7B14\u8BB0\u4E2D\u7684\u56FE\u7247\uFF1A\u626B\u63CF\u5E76\u4E0B\u8F7D\u7F51\u7EDC\u56FE\u7247\u5230\u672C\u5730\u9644\u4EF6\uFF0C\u652F\u6301\u667A\u80FD\u91CD\u547D\u540D\u3001\u6E05\u7406\u672A\u4F7F\u7528\u56FE\u7247\u548C\u68C0\u6D4B\u91CD\u590D\u56FE\u7247\u3002"
     });
@@ -74,12 +74,12 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
       cls: "setting-item-description",
       text: "\u6DFB\u52A0\u9700\u8981\u667A\u80FD\u91CD\u547D\u540D\u7684\u6587\u4EF6\u5939\uFF0C\u53EF\u8BBE\u7F6E\u662F\u5426\u5305\u542B\u5B50\u6587\u4EF6\u5939\u3002\u7559\u7A7A\u5219\u9ED8\u8BA4\u4F7F\u7528\u9644\u4EF6\u6587\u4EF6\u5939\u3002"
     });
-    renameFoldersDesc.style.marginBottom = "12px";
+    renameFoldersDesc.setCssStyles({ marginBottom: "12px" });
     const renameFoldersContainer = containerEl.createDiv("rename-folders-container");
-    renameFoldersContainer.style.marginBottom = "20px";
+    renameFoldersContainer.setCssStyles({ marginBottom: "20px" });
     this.renderRenameFoldersList(renameFoldersContainer);
     const addBtn = containerEl.createEl("button", { text: "+ \u6DFB\u52A0\u6587\u4EF6\u5939" });
-    addBtn.style.marginBottom = "20px";
+    addBtn.setCssStyles({ marginBottom: "20px" });
     addBtn.addEventListener("click", () => {
       this.plugin.settings.renameFolders.push({
         path: "",
@@ -114,22 +114,22 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
     const folders = this.plugin.settings.renameFolders;
     folders.forEach((folder, index) => {
       const itemDiv = container.createDiv("rename-folder-item");
-      itemDiv.style.display = "flex";
-      itemDiv.style.alignItems = "center";
-      itemDiv.style.gap = "8px";
-      itemDiv.style.marginBottom = "8px";
-      itemDiv.style.padding = "8px";
-      itemDiv.style.border = "1px solid var(--background-modifier-border)";
-      itemDiv.style.borderRadius = "4px";
-      itemDiv.style.backgroundColor = "var(--background-primary-alt)";
+      itemDiv.setCssStyles({ display: "flex" });
+      itemDiv.setCssStyles({ alignItems: "center" });
+      itemDiv.setCssStyles({ gap: "8px" });
+      itemDiv.setCssStyles({ marginBottom: "8px" });
+      itemDiv.setCssStyles({ padding: "8px" });
+      itemDiv.setCssStyles({ border: "1px solid var(--background-modifier-border)" });
+      itemDiv.setCssStyles({ borderRadius: "4px" });
+      itemDiv.setCssStyles({ backgroundColor: "var(--background-primary-alt)" });
       const indexSpan = itemDiv.createEl("span", { text: `${index + 1}.` });
-      indexSpan.style.minWidth = "24px";
-      indexSpan.style.fontWeight = "bold";
+      indexSpan.setCssStyles({ minWidth: "24px" });
+      indexSpan.setCssStyles({ fontWeight: "bold" });
       const pathInput = itemDiv.createEl("input", {
         type: "text",
         placeholder: "\u6587\u4EF6\u5939\u8DEF\u5F84\uFF0C\u5982\uFF1A\u9644\u4EF6/\u56FE\u7247"
       });
-      pathInput.style.flex = "1";
+      pathInput.setCssStyles({ flex: "1" });
       pathInput.value = folder.path || "";
       pathInput.addEventListener("change", async () => {
         this.plugin.settings.renameFolders[index].path = pathInput.value.trim();
@@ -139,12 +139,12 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
         text: "\u5305\u542B\u5B50\u6587\u4EF6\u5939",
         cls: "setting-item-description"
       });
-      subfolderLabel.style.fontSize = "12px";
-      subfolderLabel.style.whiteSpace = "nowrap";
-      subfolderLabel.style.cursor = "pointer";
-      subfolderLabel.style.display = "flex";
-      subfolderLabel.style.alignItems = "center";
-      subfolderLabel.style.gap = "4px";
+      subfolderLabel.setCssStyles({ fontSize: "12px" });
+      subfolderLabel.setCssStyles({ whiteSpace: "nowrap" });
+      subfolderLabel.setCssStyles({ cursor: "pointer" });
+      subfolderLabel.setCssStyles({ display: "flex" });
+      subfolderLabel.setCssStyles({ alignItems: "center" });
+      subfolderLabel.setCssStyles({ gap: "4px" });
       const subfolderToggle = itemDiv.createEl("input", { type: "checkbox" });
       subfolderToggle.checked = folder.includeSubfolders !== false;
       subfolderToggle.addEventListener("change", async () => {
@@ -153,7 +153,7 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
       });
       subfolderLabel.prepend(subfolderToggle);
       const deleteBtn = itemDiv.createEl("button", { text: "\u5220\u9664" });
-      deleteBtn.style.marginLeft = "4px";
+      deleteBtn.setCssStyles({ marginLeft: "4px" });
       deleteBtn.addEventListener("click", async () => {
         this.plugin.settings.renameFolders.splice(index, 1);
         await this.plugin.saveSettings();
@@ -218,11 +218,11 @@ var ImageLocalizerPlugin = class extends import_obsidian2.Plugin {
     if (evt) {
       const ribbonEl = evt.currentTarget || evt.target;
       const rect = ribbonEl.getBoundingClientRect();
-      panel.style.top = rect.bottom + 4 + "px";
-      panel.style.left = rect.left + "px";
+      panel.setCssStyles({ top: rect.bottom + 4 + "px" });
+      panel.setCssStyles({ left: rect.left + "px" });
     } else {
-      panel.style.top = "80px";
-      panel.style.left = "60px";
+      panel.setCssStyles({ top: "80px" });
+      panel.setCssStyles({ left: "60px" });
     }
     const header = panel.createDiv({ cls: "image-localizer-panel-header" });
     header.createEl("span", { text: "\u{1F5BC}\uFE0F \u56FE\u7247\u672C\u5730\u5316", cls: "image-localizer-panel-title" });
@@ -552,15 +552,15 @@ ${logContent}`);
     });
     const referencedImages = await this.getAllReferencedImageNames();
     const groupsContainer = contentEl.createDiv("duplicate-groups");
-    groupsContainer.style.maxHeight = "400px";
-    groupsContainer.style.overflow = "auto";
+    groupsContainer.setCssStyles({ maxHeight: "400px" });
+    groupsContainer.setCssStyles({ overflow: "auto" });
     const filesToDelete = [];
     duplicateGroups.forEach((group, groupIndex) => {
       const groupDiv = groupsContainer.createDiv("duplicate-group");
-      groupDiv.style.marginBottom = "16px";
-      groupDiv.style.padding = "12px";
-      groupDiv.style.border = "1px solid var(--background-modifier-border)";
-      groupDiv.style.borderRadius = "4px";
+      groupDiv.setCssStyles({ marginBottom: "16px" });
+      groupDiv.setCssStyles({ padding: "12px" });
+      groupDiv.setCssStyles({ border: "1px solid var(--background-modifier-border)" });
+      groupDiv.setCssStyles({ borderRadius: "4px" });
       groupDiv.createEl("h4", { text: `\u91CD\u590D\u7EC4 ${groupIndex + 1} (${group.length} \u4E2A\u6587\u4EF6)` });
       const referencedFiles = group.filter((f) => referencedImages.has(f.name));
       const unreferencedFiles = group.filter((f) => !referencedImages.has(f.name));
@@ -568,17 +568,17 @@ ${logContent}`);
       const listEl = groupDiv.createEl("ul");
       group.forEach((file) => {
         const li = listEl.createEl("li");
-        li.style.display = "flex";
-        li.style.alignItems = "center";
-        li.style.gap = "8px";
-        li.style.marginBottom = "4px";
+        li.setCssStyles({ display: "flex" });
+        li.setCssStyles({ alignItems: "center" });
+        li.setCssStyles({ gap: "8px" });
+        li.setCssStyles({ marginBottom: "4px" });
         const isKeep = file === keepFile;
         const isReferenced = referencedImages.has(file.name);
         if (isKeep) {
           li.createEl("span", { text: "\u2705 \u4FDD\u7559", cls: "setting-item-description" });
         } else if (isReferenced) {
           li.createEl("span", { text: "\u26A0\uFE0F \u4FDD\u7559(\u88AB\u5F15\u7528)", cls: "setting-item-description" });
-          li.style.color = "var(--text-accent)";
+          li.setCssStyles({ color: "var(--text-accent)" });
         } else {
           li.createEl("span", { text: "\u274C \u5220\u9664", cls: "setting-item-description" });
           filesToDelete.push(file);
@@ -586,8 +586,8 @@ ${logContent}`);
         li.createEl("span", { text: file.name });
         if (isReferenced) {
           const badge = li.createEl("span", { text: "\u5DF2\u5F15\u7528", cls: "setting-item-description" });
-          badge.style.color = "var(--text-accent)";
-          badge.style.fontSize = "11px";
+          badge.setCssStyles({ color: "var(--text-accent)" });
+          badge.setCssStyles({ fontSize: "11px" });
         }
       });
       if (referencedFiles.length > 1) {
@@ -595,12 +595,12 @@ ${logContent}`);
           text: `\u26A0\uFE0F \u6CE8\u610F\uFF1A\u8BE5\u7EC4\u6709 ${referencedFiles.length} \u4E2A\u6587\u4EF6\u88AB\u5F15\u7528\uFF0C\u5C06\u4FDD\u7559\u6240\u6709\u88AB\u5F15\u7528\u7684\u6587\u4EF6\uFF0C\u53EA\u5220\u9664\u672A\u88AB\u5F15\u7528\u7684\u6587\u4EF6\u3002`,
           cls: "setting-item-description"
         });
-        warningEl.style.color = "var(--text-accent)";
-        warningEl.style.marginTop = "8px";
+        warningEl.setCssStyles({ color: "var(--text-accent)" });
+        warningEl.setCssStyles({ marginTop: "8px" });
       }
     });
     const btnContainer = contentEl.createDiv("button-container");
-    btnContainer.style.marginTop = "16px";
+    btnContainer.setCssStyles({ marginTop: "16px" });
     const cancelBtn = btnContainer.createEl("button", { text: "\u53D6\u6D88" });
     cancelBtn.addEventListener("click", () => {
       modal.close();
@@ -610,7 +610,7 @@ ${logContent}`);
         text: `\u5220\u9664 ${filesToDelete.length} \u4E2A\u672A\u5F15\u7528\u91CD\u590D\u56FE\u7247`,
         cls: "mod-warning"
       });
-      confirmBtn.style.marginLeft = "10px";
+      confirmBtn.setCssStyles({ marginLeft: "10px" });
       confirmBtn.addEventListener("click", async () => {
         modal.close();
         await this.deleteUnusedImages(filesToDelete);
@@ -1051,8 +1051,8 @@ ${logContent}`);
       text: `\u53D1\u73B0 ${unusedImages.length} \u5F20\u672A\u4F7F\u7528\u7684\u56FE\u7247\uFF0C\u662F\u5426\u6E05\u7406\uFF1F`
     });
     const listEl = contentEl.createEl("ul");
-    listEl.style.maxHeight = "200px";
-    listEl.style.overflow = "auto";
+    listEl.setCssStyles({ maxHeight: "200px" });
+    listEl.setCssStyles({ overflow: "auto" });
     unusedImages.slice(0, 10).forEach((img) => {
       listEl.createEl("li", { text: img.path });
     });
@@ -1068,7 +1068,7 @@ ${logContent}`);
       text: "\u786E\u8BA4\u6E05\u7406",
       cls: "mod-warning"
     });
-    confirmBtn.style.marginLeft = "10px";
+    confirmBtn.setCssStyles({ marginLeft: "10px" });
     confirmBtn.addEventListener("click", async () => {
       confirmModal.close();
       await this.deleteUnusedImages(unusedImages);
@@ -1108,8 +1108,8 @@ ${logContent}`);
         text: `\u6210\u529F\u5220\u9664 ${deletedCount} \u5F20\u56FE\u7247\uFF0C\u5931\u8D25 ${errorCount} \u5F20`
       });
       const listEl = contentEl.createEl("ul");
-      listEl.style.maxHeight = "300px";
-      listEl.style.overflow = "auto";
+      listEl.setCssStyles({ maxHeight: "300px" });
+      listEl.setCssStyles({ overflow: "auto" });
       deletedFiles.forEach((name) => {
         listEl.createEl("li", { text: name });
       });

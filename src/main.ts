@@ -65,11 +65,11 @@ export default class ImageLocalizerPlugin extends Plugin {
         if (evt) {
             const ribbonEl = evt.currentTarget || evt.target;
             const rect = ribbonEl.getBoundingClientRect();
-            panel.style.top = (rect.bottom + 4) + 'px';
-            panel.style.left = rect.left + 'px';
+            panel.setCssStyles({ top: (rect.bottom + 4) + 'px' });
+            panel.setCssStyles({ left: rect.left + 'px' });
         } else {
-            panel.style.top = '80px';
-            panel.style.left = '60px';
+            panel.setCssStyles({ top: '80px' });
+            panel.setCssStyles({ left: '60px' });
         }
 
         const header = panel.createDiv({ cls: 'image-localizer-panel-header' });
@@ -482,17 +482,17 @@ export default class ImageLocalizerPlugin extends Plugin {
         const referencedImages = await this.getAllReferencedImageNames();
         
         const groupsContainer = contentEl.createDiv('duplicate-groups');
-        groupsContainer.style.maxHeight = '400px';
-        groupsContainer.style.overflow = 'auto';
+        groupsContainer.setCssStyles({ maxHeight: '400px' });
+        groupsContainer.setCssStyles({ overflow: 'auto' });
         
         const filesToDelete = [];
         
         duplicateGroups.forEach((group, groupIndex) => {
             const groupDiv = groupsContainer.createDiv('duplicate-group');
-            groupDiv.style.marginBottom = '16px';
-            groupDiv.style.padding = '12px';
-            groupDiv.style.border = '1px solid var(--background-modifier-border)';
-            groupDiv.style.borderRadius = '4px';
+            groupDiv.setCssStyles({ marginBottom: '16px' });
+            groupDiv.setCssStyles({ padding: '12px' });
+            groupDiv.setCssStyles({ border: '1px solid var(--background-modifier-border)' });
+            groupDiv.setCssStyles({ borderRadius: '4px' });
             
             groupDiv.createEl('h4', { text: `重复组 ${groupIndex + 1} (${group.length} 个文件)` });
             
@@ -506,10 +506,10 @@ export default class ImageLocalizerPlugin extends Plugin {
             const listEl = groupDiv.createEl('ul');
             group.forEach(file => {
                 const li = listEl.createEl('li');
-                li.style.display = 'flex';
-                li.style.alignItems = 'center';
-                li.style.gap = '8px';
-                li.style.marginBottom = '4px';
+                li.setCssStyles({ display: 'flex' });
+                li.setCssStyles({ alignItems: 'center' });
+                li.setCssStyles({ gap: '8px' });
+                li.setCssStyles({ marginBottom: '4px' });
                 
                 const isKeep = file === keepFile;
                 const isReferenced = referencedImages.has(file.name);
@@ -519,7 +519,7 @@ export default class ImageLocalizerPlugin extends Plugin {
                 } else if (isReferenced) {
                     // 被引用但不是保留的文件：需要更新引用
                     li.createEl('span', { text: '⚠️ 保留(被引用)', cls: 'setting-item-description' });
-                    li.style.color = 'var(--text-accent)';
+                    li.setCssStyles({ color: 'var(--text-accent)' });
                 } else {
                     li.createEl('span', { text: '❌ 删除', cls: 'setting-item-description' });
                     filesToDelete.push(file);
@@ -529,8 +529,8 @@ export default class ImageLocalizerPlugin extends Plugin {
                 
                 if (isReferenced) {
                     const badge = li.createEl('span', { text: '已引用', cls: 'setting-item-description' });
-                    badge.style.color = 'var(--text-accent)';
-                    badge.style.fontSize = '11px';
+                    badge.setCssStyles({ color: 'var(--text-accent)' });
+                    badge.setCssStyles({ fontSize: '11px' });
                 }
             });
             
@@ -540,13 +540,13 @@ export default class ImageLocalizerPlugin extends Plugin {
                     text: `⚠️ 注意：该组有 ${referencedFiles.length} 个文件被引用，将保留所有被引用的文件，只删除未被引用的文件。`,
                     cls: 'setting-item-description'
                 });
-                warningEl.style.color = 'var(--text-accent)';
-                warningEl.style.marginTop = '8px';
+                warningEl.setCssStyles({ color: 'var(--text-accent)' });
+                warningEl.setCssStyles({ marginTop: '8px' });
             }
         });
         
         const btnContainer = contentEl.createDiv('button-container');
-        btnContainer.style.marginTop = '16px';
+        btnContainer.setCssStyles({ marginTop: '16px' });
         
         const cancelBtn = btnContainer.createEl('button', { text: '取消' });
         cancelBtn.addEventListener('click', () => {
@@ -558,7 +558,7 @@ export default class ImageLocalizerPlugin extends Plugin {
                 text: `删除 ${filesToDelete.length} 个未引用重复图片`,
                 cls: 'mod-warning'
             });
-            confirmBtn.style.marginLeft = '10px';
+            confirmBtn.setCssStyles({ marginLeft: '10px' });
             confirmBtn.addEventListener('click', async () => {
                 modal.close();
                 await this.deleteUnusedImages(filesToDelete);
@@ -1188,8 +1188,8 @@ export default class ImageLocalizerPlugin extends Plugin {
         
         // 显示要删除的文件列表
         const listEl = contentEl.createEl('ul');
-        listEl.style.maxHeight = '200px';
-        listEl.style.overflow = 'auto';
+        listEl.setCssStyles({ maxHeight: '200px' });
+        listEl.setCssStyles({ overflow: 'auto' });
         unusedImages.slice(0, 10).forEach(img => {
             listEl.createEl('li', { text: img.path });
         });
@@ -1208,7 +1208,7 @@ export default class ImageLocalizerPlugin extends Plugin {
             text: '确认清理',
             cls: 'mod-warning'
         });
-        confirmBtn.style.marginLeft = '10px';
+        confirmBtn.setCssStyles({ marginLeft: '10px' });
         confirmBtn.addEventListener('click', async () => {
             confirmModal.close();
             await this.deleteUnusedImages(unusedImages);
@@ -1256,8 +1256,8 @@ export default class ImageLocalizerPlugin extends Plugin {
             });
             
             const listEl = contentEl.createEl('ul');
-            listEl.style.maxHeight = '300px';
-            listEl.style.overflow = 'auto';
+            listEl.setCssStyles({ maxHeight: '300px' });
+            listEl.setCssStyles({ overflow: 'auto' });
             deletedFiles.forEach(name => {
                 listEl.createEl('li', { text: name });
             });
