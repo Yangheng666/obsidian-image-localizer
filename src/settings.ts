@@ -15,91 +15,16 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
         const { containerEl } = this;
         containerEl.empty();
         
-        // 标题
-        containerEl.createEl('h2', { text: '图片本地化设置' });
-        
-        // 功能说明区域
+        // 功能说明
         const descDiv = containerEl.createDiv('setting-item-description');
         descDiv.style.marginBottom = '20px';
         descDiv.style.lineHeight = '1.6';
-        descDiv.innerHTML = `
-            <h3>📖 插件简介</h3>
-            <p>本插件用于管理 Obsidian 笔记中的图片，支持网络图片本地化、智能重命名、清理未使用图片和检测重复图片。</p>
-            
-            <h3>🔧 核心功能</h3>
-            <p><strong>1. 扫描网络图片</strong></p>
-            <ul>
-                <li>扫描所有笔记中的网络图片链接（http/https）</li>
-                <li>统计网络图片数量和所在文件数</li>
-            </ul>
-            <p><strong>2. 下载并替换全部</strong></p>
-            <ul>
-                <li>将网络图片下载到本地附件文件夹</li>
-                <li>自动替换笔记中的网络链接为本地路径</li>
-                <li>支持跳过已存在的图片，避免重复下载</li>
-                <li>下载过程中实时显示进度，防止重复操作</li>
-            </ul>
-            <p><strong>3. 智能重命名图片</strong></p>
-            <ul>
-                <li>根据图片在笔记中的位置自动重命名</li>
-                <li>支持自定义重命名文件夹（含子文件夹）</li>
-                <li>重命名后自动更新所有笔记中的引用链接</li>
-                <li>支持 Markdown 图片链接和 Obsidian Wiki 链接格式</li>
-            </ul>
-            <p><strong>4. 清理未使用图片</strong></p>
-            <ul>
-                <li>递归扫描附件文件夹及其子文件夹中的所有图片</li>
-                <li>对比笔记中的图片引用，找出未被使用的图片</li>
-                <li>支持三种删除方式：Obsidian 回收站、系统回收站、永久删除</li>
-                <li>可设置排除文件夹，避免误删重要图片</li>
-            </ul>
-            <p><strong>5. 检测重复图片</strong></p>
-            <ul>
-                <li>使用 MD5 哈希检测内容相同但文件名不同的图片</li>
-                <li>显示重复图片组，标记被引用和未被引用的文件</li>
-                <li>只删除未被引用的重复图片，保护已有链接不被破坏</li>
-            </ul>
-            
-            <h3>📝 命名规则</h3>
-            <p>智能重命名会根据图片在笔记中的位置生成文件名：</p>
-            <table style="width:100%;border-collapse:collapse;margin:8px 0">
-                <tr style="border-bottom:1px solid var(--background-modifier-border)">
-                    <th style="text-align:left;padding:4px 8px">引用情况</th>
-                    <th style="text-align:left;padding:4px 8px">命名格式</th>
-                    <th style="text-align:left;padding:4px 8px">示例</th>
-                </tr>
-                <tr style="border-bottom:1px solid var(--background-modifier-border)">
-                    <td style="padding:4px 8px">单文件引用</td>
-                    <td style="padding:4px 8px"><code>笔记名_序号.扩展名</code></td>
-                    <td style="padding:4px 8px"><code>高数笔记_01.jpg</code></td>
-                </tr>
-                <tr>
-                    <td style="padding:4px 8px">多文件共享</td>
-                    <td style="padding:4px 8px"><code>笔记名_序号_s共享数.扩展名</code></td>
-                    <td style="padding:4px 8px"><code>高数笔记_02_s3.jpg</code></td>
-                </tr>
-            </table>
-            <ul>
-                <li><strong>笔记名</strong>：引用该图片的笔记文件名（不含扩展名）</li>
-                <li><strong>序号</strong>：该图片在笔记中出现的顺序（01, 02, 03...）</li>
-                <li><strong>s共享数</strong>：被多少个不同笔记引用（仅多文件共享时显示）</li>
-            </ul>
-            <p>示例：笔记"高数笔记.md"中有3张图片，第2张也被"心得笔记.md"引用：</p>
-            <ul>
-                <li><code>高数笔记_01.jpg</code> — 只被高数笔记引用</li>
-                <li><code>高数笔记_02_s2.jpg</code> — 被高数笔记和心得笔记共同引用</li>
-                <li><code>高数笔记_03.jpg</code> — 只被高数笔记引用</li>
-            </ul>
-            
-            <h3>⚠️ 注意事项</h3>
-            <ul>
-                <li>首次使用重命名或清理功能前，建议备份仓库</li>
-                <li>重命名后会自动更新所有笔记中的引用链接</li>
-                <li>已下载的图片不会重复下载（需开启"跳过已存在的图片"）</li>
-                <li>清理功能默认移动到 Obsidian 回收站，可恢复</li>
-                <li>检测重复图片时，被引用的文件不会被删除</li>
-            </ul>
-        `;
+        descDiv.createEl('p', {
+            text: '管理笔记中的图片：扫描并下载网络图片到本地附件，支持智能重命名、清理未使用图片和检测重复图片。'
+        });
+        descDiv.createEl('p', {
+            text: '支持 Markdown 图片链接与 Obsidian Wiki 链接；重命名或清理前建议先备份仓库。详细说明见 README 与 docs/USAGE.md。'
+        });
 
         new Setting(containerEl)
             .setName('图片保存目录')
@@ -133,7 +58,7 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
                 }));
 
         // 智能重命名文件夹设置
-        containerEl.createEl('h3', { text: '智能重命名文件夹设置', cls: 'setting-item' });
+        new Setting(containerEl).setName('智能重命名文件夹').setHeading();
         
         const renameFoldersDesc = containerEl.createEl('p', { 
             cls: 'setting-item-description',
@@ -160,7 +85,7 @@ export class ImageLocalizerSettingTab extends PluginSettingTab {
         });
 
         // 清理功能设置
-        containerEl.createEl('h3', { text: '清理未使用图片设置', cls: 'setting-item' });
+        new Setting(containerEl).setName('清理未使用图片').setHeading();
         
         new Setting(containerEl)
             .setName('删除方式')

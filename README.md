@@ -1,12 +1,12 @@
 # Image Localizer
 
-> Download remote images in Markdown files and convert links to local paths.
+> Download remote images in Markdown notes into local attachments and rewrite links to local paths.
 
-Obsidian 插件，作者 **Yangheng666（杨衡）**。
+Obsidian 桌面插件，作者 **Yangheng666（杨衡）**。
 
 ## 项目结构
 
-- `manifest.json` — 插件元数据（`id: image-localizer`，`minAppVersion: 0.15.0`，`isDesktopOnly: false`）
+- `manifest.json` — 插件元数据（`id: image-localizer`，`minAppVersion: 0.15.0`，`isDesktopOnly: true`）
 - `src/` — TypeScript 源码（从原编译产物还原）：
   - `src/types.ts` — 设置项与数据类型
   - `src/settings.ts` — 设置页
@@ -35,7 +35,7 @@ mkdir -p "<Vault>/.obsidian/plugins/image-localizer"
 cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 ```
 
-然后在 Obsidian「设置 → 第三方插件」中启用 **Image Localizer**。
+然后在 Obsidian「设置 → 第三方插件」中启用 **Image Localizer**。本插件使用 Node.js 内置模块，仅支持 Obsidian 桌面端。
 
 ## 使用说明
 
@@ -60,6 +60,7 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 
 ## 发行版
 
+- [1.1.1](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/1.1.1)：合规修复：Release tag 与 manifest 版本对齐、标记桌面端、移除空 `fundingUrl` / 调试日志 / `innerHTML`，并补充 `versions.json`。
 - [v1.1.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.1.0)：TS 源码与 esbuild 构建工程化，修复 `cachedRead` 缺少 `await` 的引用漏判问题。
 - [v1.0.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.0.0)：发布三件套 `manifest.json`、`main.js`、`styles.css`。
 

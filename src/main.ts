@@ -16,7 +16,6 @@ export default class ImageLocalizerPlugin extends Plugin {
 
 
     async onload() {
-        console.log('正在加载图片本地化插件...');
         
         await this.loadSettings();
 
@@ -30,7 +29,7 @@ export default class ImageLocalizerPlugin extends Plugin {
 
         // 添加命令
         this.addCommand({
-            id: 'open-image-localizer',
+            id: 'open-panel',
             name: '打开图片本地化面板',
             callback: () => {
                 this.showActionPanel(null);
@@ -40,7 +39,6 @@ export default class ImageLocalizerPlugin extends Plugin {
         // 添加设置页
         this.addSettingTab(new ImageLocalizerSettingTab(this.app, this));
 
-        console.log('图片本地化插件加载成功');
     }
 
     async loadSettings() {
@@ -367,11 +365,7 @@ export default class ImageLocalizerPlugin extends Plugin {
 
         // 显示失败详情
         if (failedImages.length > 0) {
-            console.log('=== 下载失败的图片 ===');
             failedImages.forEach((item, index) => {
-                console.log(`${index + 1}. URL: ${item.url}`);
-                console.log(`   文件: ${item.file}`);
-                console.log(`   错误: ${item.error}`);
             });
             
             // 创建失败日志文件
@@ -739,7 +733,6 @@ export default class ImageLocalizerPlugin extends Plugin {
                 
                 const folder = this.app.vault.getAbstractFileByPath(config.path);
                 if (!folder || !(folder instanceof TFolder)) {
-                    console.warn(`文件夹不存在: ${config.path}`);
                     continue;
                 }
                 
@@ -772,7 +765,6 @@ export default class ImageLocalizerPlugin extends Plugin {
         const imageContextMap = new Map();
         
         // 调试：记录扫描到的目标文件夹
-        console.log('目标文件夹:', targetFolders.map(f => f.path));
         
         for (const mdFile of markdownFiles) {
             try {
@@ -811,7 +803,6 @@ export default class ImageLocalizerPlugin extends Plugin {
                         
                         // 调试：记录找到的图片引用
                         if (imgName.length > 20) {
-                            console.log(`笔记 ${mdFile.path} 引用图片: ${imgName} (序号: ${fileImageIndex})`);
                         }
                         
                         // 获取上下文信息（包含序号和引用文件）
@@ -845,7 +836,6 @@ export default class ImageLocalizerPlugin extends Plugin {
                         
                         // 调试：记录找到的 wiki 链接图片引用
                         if (imgName.length > 20) {
-                            console.log(`笔记 ${mdFile.path} 引用图片(Wiki): ${imgName} (序号: ${fileImageIndex})`);
                         }
                         
                         // 获取上下文信息（包含序号和引用文件）
@@ -870,8 +860,6 @@ export default class ImageLocalizerPlugin extends Plugin {
         }
         
         // 调试：记录找到的图片文件和引用映射
-        console.log('找到的图片文件:', allImageFiles.map(f => f.name));
-        console.log('引用映射的keys:', Array.from(imageContextMap.keys()));
         
         for (const imgFile of allImageFiles) {
             const oldName = imgFile.name;
@@ -886,14 +874,12 @@ export default class ImageLocalizerPlugin extends Plugin {
                 for (const [key, value] of imageContextMap.entries()) {
                     if (key.toLowerCase() === oldName.toLowerCase()) {
                         contexts = value;
-                        console.log(`大小写不敏感匹配: ${oldName} -> ${key}`);
                         break;
                     }
                 }
             }
             
             if (!contexts || contexts.length === 0) {
-                console.log(`跳过: ${oldName} - 未在笔记中找到引用`);
                 skippedCount++;
                 continue;
             }
@@ -909,7 +895,6 @@ export default class ImageLocalizerPlugin extends Plugin {
             
             // 如果新名字和旧名字相同，跳过
             if (newName === oldName) {
-                console.log(`跳过: ${oldName} - 新名字与旧名字相同: ${newName}`);
                 skippedCount++;
                 continue;
             }
@@ -929,7 +914,6 @@ export default class ImageLocalizerPlugin extends Plugin {
             
             // 如果最终名字和旧名字相同，跳过
             if (uniqueName === oldName) {
-                console.log(`跳过: ${oldName} - 唯一性检查后与旧名字相同`);
                 skippedCount++;
                 continue;
             }
@@ -942,7 +926,6 @@ export default class ImageLocalizerPlugin extends Plugin {
                 await this.updateImageReferences(oldName, uniqueName);
                 
                 renamedCount++;
-                console.log(`重命名: ${oldName} -> ${uniqueName}`);
             } catch (error) {
                 console.error(`重命名失败 ${oldName}:`, error);
                 errorCount++;
@@ -1085,7 +1068,6 @@ export default class ImageLocalizerPlugin extends Plugin {
                 
                 if (modified) {
                     await this.app.vault.modify(mdFile, newContent);
-                    console.log(`更新引用: ${mdFile.path}`);
                 }
             } catch (error) {
                 console.error(`更新引用失败 ${mdFile.path}:`, error);
@@ -1257,7 +1239,6 @@ export default class ImageLocalizerPlugin extends Plugin {
                 
                 deletedCount++;
                 deletedFiles.push(imgFile.name);
-                console.log(`删除: ${imgFile.path}`);
             } catch (error) {
                 console.error(`删除失败 ${imgFile.path}:`, error);
                 errorCount++;
@@ -1340,6 +1321,5 @@ export default class ImageLocalizerPlugin extends Plugin {
 
     onunload() {
         this.hideActionPanel();
-        console.log('正在卸载图片本地化插件');
     }
 }

@@ -1,15 +1,19 @@
 {
   "name": "obsidian-image-localizer",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
-  "description": "Download remote images in Markdown files and convert links to local paths",
+  "description": "Download remote images in Markdown notes into local attachments and rewrite links to local paths.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs watch",
     "build": "node esbuild.config.mjs production",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["obsidian", "obsidian-plugin", "images"],
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "images"
+  ],
   "author": "Yangheng666",
   "license": "MIT",
   "devDependencies": {

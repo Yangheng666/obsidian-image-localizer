@@ -48,88 +48,15 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "\u56FE\u7247\u672C\u5730\u5316\u8BBE\u7F6E" });
     const descDiv = containerEl.createDiv("setting-item-description");
     descDiv.style.marginBottom = "20px";
     descDiv.style.lineHeight = "1.6";
-    descDiv.innerHTML = `
-            <h3>\u{1F4D6} \u63D2\u4EF6\u7B80\u4ECB</h3>
-            <p>\u672C\u63D2\u4EF6\u7528\u4E8E\u7BA1\u7406 Obsidian \u7B14\u8BB0\u4E2D\u7684\u56FE\u7247\uFF0C\u652F\u6301\u7F51\u7EDC\u56FE\u7247\u672C\u5730\u5316\u3001\u667A\u80FD\u91CD\u547D\u540D\u3001\u6E05\u7406\u672A\u4F7F\u7528\u56FE\u7247\u548C\u68C0\u6D4B\u91CD\u590D\u56FE\u7247\u3002</p>
-            
-            <h3>\u{1F527} \u6838\u5FC3\u529F\u80FD</h3>
-            <p><strong>1. \u626B\u63CF\u7F51\u7EDC\u56FE\u7247</strong></p>
-            <ul>
-                <li>\u626B\u63CF\u6240\u6709\u7B14\u8BB0\u4E2D\u7684\u7F51\u7EDC\u56FE\u7247\u94FE\u63A5\uFF08http/https\uFF09</li>
-                <li>\u7EDF\u8BA1\u7F51\u7EDC\u56FE\u7247\u6570\u91CF\u548C\u6240\u5728\u6587\u4EF6\u6570</li>
-            </ul>
-            <p><strong>2. \u4E0B\u8F7D\u5E76\u66FF\u6362\u5168\u90E8</strong></p>
-            <ul>
-                <li>\u5C06\u7F51\u7EDC\u56FE\u7247\u4E0B\u8F7D\u5230\u672C\u5730\u9644\u4EF6\u6587\u4EF6\u5939</li>
-                <li>\u81EA\u52A8\u66FF\u6362\u7B14\u8BB0\u4E2D\u7684\u7F51\u7EDC\u94FE\u63A5\u4E3A\u672C\u5730\u8DEF\u5F84</li>
-                <li>\u652F\u6301\u8DF3\u8FC7\u5DF2\u5B58\u5728\u7684\u56FE\u7247\uFF0C\u907F\u514D\u91CD\u590D\u4E0B\u8F7D</li>
-                <li>\u4E0B\u8F7D\u8FC7\u7A0B\u4E2D\u5B9E\u65F6\u663E\u793A\u8FDB\u5EA6\uFF0C\u9632\u6B62\u91CD\u590D\u64CD\u4F5C</li>
-            </ul>
-            <p><strong>3. \u667A\u80FD\u91CD\u547D\u540D\u56FE\u7247</strong></p>
-            <ul>
-                <li>\u6839\u636E\u56FE\u7247\u5728\u7B14\u8BB0\u4E2D\u7684\u4F4D\u7F6E\u81EA\u52A8\u91CD\u547D\u540D</li>
-                <li>\u652F\u6301\u81EA\u5B9A\u4E49\u91CD\u547D\u540D\u6587\u4EF6\u5939\uFF08\u542B\u5B50\u6587\u4EF6\u5939\uFF09</li>
-                <li>\u91CD\u547D\u540D\u540E\u81EA\u52A8\u66F4\u65B0\u6240\u6709\u7B14\u8BB0\u4E2D\u7684\u5F15\u7528\u94FE\u63A5</li>
-                <li>\u652F\u6301 Markdown \u56FE\u7247\u94FE\u63A5\u548C Obsidian Wiki \u94FE\u63A5\u683C\u5F0F</li>
-            </ul>
-            <p><strong>4. \u6E05\u7406\u672A\u4F7F\u7528\u56FE\u7247</strong></p>
-            <ul>
-                <li>\u9012\u5F52\u626B\u63CF\u9644\u4EF6\u6587\u4EF6\u5939\u53CA\u5176\u5B50\u6587\u4EF6\u5939\u4E2D\u7684\u6240\u6709\u56FE\u7247</li>
-                <li>\u5BF9\u6BD4\u7B14\u8BB0\u4E2D\u7684\u56FE\u7247\u5F15\u7528\uFF0C\u627E\u51FA\u672A\u88AB\u4F7F\u7528\u7684\u56FE\u7247</li>
-                <li>\u652F\u6301\u4E09\u79CD\u5220\u9664\u65B9\u5F0F\uFF1AObsidian \u56DE\u6536\u7AD9\u3001\u7CFB\u7EDF\u56DE\u6536\u7AD9\u3001\u6C38\u4E45\u5220\u9664</li>
-                <li>\u53EF\u8BBE\u7F6E\u6392\u9664\u6587\u4EF6\u5939\uFF0C\u907F\u514D\u8BEF\u5220\u91CD\u8981\u56FE\u7247</li>
-            </ul>
-            <p><strong>5. \u68C0\u6D4B\u91CD\u590D\u56FE\u7247</strong></p>
-            <ul>
-                <li>\u4F7F\u7528 MD5 \u54C8\u5E0C\u68C0\u6D4B\u5185\u5BB9\u76F8\u540C\u4F46\u6587\u4EF6\u540D\u4E0D\u540C\u7684\u56FE\u7247</li>
-                <li>\u663E\u793A\u91CD\u590D\u56FE\u7247\u7EC4\uFF0C\u6807\u8BB0\u88AB\u5F15\u7528\u548C\u672A\u88AB\u5F15\u7528\u7684\u6587\u4EF6</li>
-                <li>\u53EA\u5220\u9664\u672A\u88AB\u5F15\u7528\u7684\u91CD\u590D\u56FE\u7247\uFF0C\u4FDD\u62A4\u5DF2\u6709\u94FE\u63A5\u4E0D\u88AB\u7834\u574F</li>
-            </ul>
-            
-            <h3>\u{1F4DD} \u547D\u540D\u89C4\u5219</h3>
-            <p>\u667A\u80FD\u91CD\u547D\u540D\u4F1A\u6839\u636E\u56FE\u7247\u5728\u7B14\u8BB0\u4E2D\u7684\u4F4D\u7F6E\u751F\u6210\u6587\u4EF6\u540D\uFF1A</p>
-            <table style="width:100%;border-collapse:collapse;margin:8px 0">
-                <tr style="border-bottom:1px solid var(--background-modifier-border)">
-                    <th style="text-align:left;padding:4px 8px">\u5F15\u7528\u60C5\u51B5</th>
-                    <th style="text-align:left;padding:4px 8px">\u547D\u540D\u683C\u5F0F</th>
-                    <th style="text-align:left;padding:4px 8px">\u793A\u4F8B</th>
-                </tr>
-                <tr style="border-bottom:1px solid var(--background-modifier-border)">
-                    <td style="padding:4px 8px">\u5355\u6587\u4EF6\u5F15\u7528</td>
-                    <td style="padding:4px 8px"><code>\u7B14\u8BB0\u540D_\u5E8F\u53F7.\u6269\u5C55\u540D</code></td>
-                    <td style="padding:4px 8px"><code>\u9AD8\u6570\u7B14\u8BB0_01.jpg</code></td>
-                </tr>
-                <tr>
-                    <td style="padding:4px 8px">\u591A\u6587\u4EF6\u5171\u4EAB</td>
-                    <td style="padding:4px 8px"><code>\u7B14\u8BB0\u540D_\u5E8F\u53F7_s\u5171\u4EAB\u6570.\u6269\u5C55\u540D</code></td>
-                    <td style="padding:4px 8px"><code>\u9AD8\u6570\u7B14\u8BB0_02_s3.jpg</code></td>
-                </tr>
-            </table>
-            <ul>
-                <li><strong>\u7B14\u8BB0\u540D</strong>\uFF1A\u5F15\u7528\u8BE5\u56FE\u7247\u7684\u7B14\u8BB0\u6587\u4EF6\u540D\uFF08\u4E0D\u542B\u6269\u5C55\u540D\uFF09</li>
-                <li><strong>\u5E8F\u53F7</strong>\uFF1A\u8BE5\u56FE\u7247\u5728\u7B14\u8BB0\u4E2D\u51FA\u73B0\u7684\u987A\u5E8F\uFF0801, 02, 03...\uFF09</li>
-                <li><strong>s\u5171\u4EAB\u6570</strong>\uFF1A\u88AB\u591A\u5C11\u4E2A\u4E0D\u540C\u7B14\u8BB0\u5F15\u7528\uFF08\u4EC5\u591A\u6587\u4EF6\u5171\u4EAB\u65F6\u663E\u793A\uFF09</li>
-            </ul>
-            <p>\u793A\u4F8B\uFF1A\u7B14\u8BB0"\u9AD8\u6570\u7B14\u8BB0.md"\u4E2D\u67093\u5F20\u56FE\u7247\uFF0C\u7B2C2\u5F20\u4E5F\u88AB"\u5FC3\u5F97\u7B14\u8BB0.md"\u5F15\u7528\uFF1A</p>
-            <ul>
-                <li><code>\u9AD8\u6570\u7B14\u8BB0_01.jpg</code> \u2014 \u53EA\u88AB\u9AD8\u6570\u7B14\u8BB0\u5F15\u7528</li>
-                <li><code>\u9AD8\u6570\u7B14\u8BB0_02_s2.jpg</code> \u2014 \u88AB\u9AD8\u6570\u7B14\u8BB0\u548C\u5FC3\u5F97\u7B14\u8BB0\u5171\u540C\u5F15\u7528</li>
-                <li><code>\u9AD8\u6570\u7B14\u8BB0_03.jpg</code> \u2014 \u53EA\u88AB\u9AD8\u6570\u7B14\u8BB0\u5F15\u7528</li>
-            </ul>
-            
-            <h3>\u26A0\uFE0F \u6CE8\u610F\u4E8B\u9879</h3>
-            <ul>
-                <li>\u9996\u6B21\u4F7F\u7528\u91CD\u547D\u540D\u6216\u6E05\u7406\u529F\u80FD\u524D\uFF0C\u5EFA\u8BAE\u5907\u4EFD\u4ED3\u5E93</li>
-                <li>\u91CD\u547D\u540D\u540E\u4F1A\u81EA\u52A8\u66F4\u65B0\u6240\u6709\u7B14\u8BB0\u4E2D\u7684\u5F15\u7528\u94FE\u63A5</li>
-                <li>\u5DF2\u4E0B\u8F7D\u7684\u56FE\u7247\u4E0D\u4F1A\u91CD\u590D\u4E0B\u8F7D\uFF08\u9700\u5F00\u542F"\u8DF3\u8FC7\u5DF2\u5B58\u5728\u7684\u56FE\u7247"\uFF09</li>
-                <li>\u6E05\u7406\u529F\u80FD\u9ED8\u8BA4\u79FB\u52A8\u5230 Obsidian \u56DE\u6536\u7AD9\uFF0C\u53EF\u6062\u590D</li>
-                <li>\u68C0\u6D4B\u91CD\u590D\u56FE\u7247\u65F6\uFF0C\u88AB\u5F15\u7528\u7684\u6587\u4EF6\u4E0D\u4F1A\u88AB\u5220\u9664</li>
-            </ul>
-        `;
+    descDiv.createEl("p", {
+      text: "\u7BA1\u7406\u7B14\u8BB0\u4E2D\u7684\u56FE\u7247\uFF1A\u626B\u63CF\u5E76\u4E0B\u8F7D\u7F51\u7EDC\u56FE\u7247\u5230\u672C\u5730\u9644\u4EF6\uFF0C\u652F\u6301\u667A\u80FD\u91CD\u547D\u540D\u3001\u6E05\u7406\u672A\u4F7F\u7528\u56FE\u7247\u548C\u68C0\u6D4B\u91CD\u590D\u56FE\u7247\u3002"
+    });
+    descDiv.createEl("p", {
+      text: "\u652F\u6301 Markdown \u56FE\u7247\u94FE\u63A5\u4E0E Obsidian Wiki \u94FE\u63A5\uFF1B\u91CD\u547D\u540D\u6216\u6E05\u7406\u524D\u5EFA\u8BAE\u5148\u5907\u4EFD\u4ED3\u5E93\u3002\u8BE6\u7EC6\u8BF4\u660E\u89C1 README \u4E0E docs/USAGE.md\u3002"
+    });
     new import_obsidian.Setting(containerEl).setName("\u56FE\u7247\u4FDD\u5B58\u76EE\u5F55").setDesc("\u4E0B\u8F7D\u7684\u56FE\u7247\u5C06\u4FDD\u5B58\u5230\u8BE5\u76EE\u5F55\u4E0B\uFF08\u76F8\u5BF9\u4E8E\u4ED3\u5E93\u6839\u76EE\u5F55\uFF09").addText((text) => text.setPlaceholder("assets/images").setValue(this.plugin.settings.imageFolder).onChange(async (value) => {
       this.plugin.settings.imageFolder = value || "assets/images";
       await this.plugin.saveSettings();
@@ -142,7 +69,7 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
       this.plugin.settings.includeFolderPath = value;
       await this.plugin.saveSettings();
     }));
-    containerEl.createEl("h3", { text: "\u667A\u80FD\u91CD\u547D\u540D\u6587\u4EF6\u5939\u8BBE\u7F6E", cls: "setting-item" });
+    new import_obsidian.Setting(containerEl).setName("\u667A\u80FD\u91CD\u547D\u540D\u6587\u4EF6\u5939").setHeading();
     const renameFoldersDesc = containerEl.createEl("p", {
       cls: "setting-item-description",
       text: "\u6DFB\u52A0\u9700\u8981\u667A\u80FD\u91CD\u547D\u540D\u7684\u6587\u4EF6\u5939\uFF0C\u53EF\u8BBE\u7F6E\u662F\u5426\u5305\u542B\u5B50\u6587\u4EF6\u5939\u3002\u7559\u7A7A\u5219\u9ED8\u8BA4\u4F7F\u7528\u9644\u4EF6\u6587\u4EF6\u5939\u3002"
@@ -161,7 +88,7 @@ var ImageLocalizerSettingTab = class extends import_obsidian.PluginSettingTab {
       this.plugin.saveSettings();
       this.renderRenameFoldersList(renameFoldersContainer);
     });
-    containerEl.createEl("h3", { text: "\u6E05\u7406\u672A\u4F7F\u7528\u56FE\u7247\u8BBE\u7F6E", cls: "setting-item" });
+    new import_obsidian.Setting(containerEl).setName("\u6E05\u7406\u672A\u4F7F\u7528\u56FE\u7247").setHeading();
     new import_obsidian.Setting(containerEl).setName("\u5220\u9664\u65B9\u5F0F").setDesc("\u9009\u62E9\u672A\u4F7F\u7528\u56FE\u7247\u7684\u5220\u9664\u65B9\u5F0F").addDropdown((dropdown) => dropdown.addOption(".trash", "\u79FB\u52A8\u5230 Obsidian \u56DE\u6536\u7AD9\uFF08\u63A8\u8350\uFF09").addOption("system-trash", "\u79FB\u52A8\u5230\u7CFB\u7EDF\u56DE\u6536\u7AD9").addOption("permanent", "\u6C38\u4E45\u5220\u9664\uFF08\u4E0D\u53EF\u6062\u590D\uFF09").setValue(this.plugin.settings.deleteOption).onChange(async (value) => {
       this.plugin.settings.deleteOption = value;
       await this.plugin.saveSettings();
@@ -257,7 +184,6 @@ var ImageLocalizerPlugin = class extends import_obsidian2.Plugin {
     this.isDownloading = false;
   }
   async onload() {
-    console.log("\u6B63\u5728\u52A0\u8F7D\u56FE\u7247\u672C\u5730\u5316\u63D2\u4EF6...");
     await this.loadSettings();
     this.actionPanel = null;
     this.actionPanelClickOutsideHandler = null;
@@ -265,14 +191,13 @@ var ImageLocalizerPlugin = class extends import_obsidian2.Plugin {
       this.toggleActionPanel(evt);
     });
     this.addCommand({
-      id: "open-image-localizer",
+      id: "open-panel",
       name: "\u6253\u5F00\u56FE\u7247\u672C\u5730\u5316\u9762\u677F",
       callback: () => {
         this.showActionPanel(null);
       }
     });
     this.addSettingTab(new ImageLocalizerSettingTab(this.app, this));
-    console.log("\u56FE\u7247\u672C\u5730\u5316\u63D2\u4EF6\u52A0\u8F7D\u6210\u529F");
   }
   async loadSettings() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
@@ -532,11 +457,7 @@ var ImageLocalizerPlugin = class extends import_obsidian2.Plugin {
       progressNotice.hide();
     }
     if (failedImages.length > 0) {
-      console.log("=== \u4E0B\u8F7D\u5931\u8D25\u7684\u56FE\u7247 ===");
       failedImages.forEach((item, index) => {
-        console.log(`${index + 1}. URL: ${item.url}`);
-        console.log(`   \u6587\u4EF6: ${item.file}`);
-        console.log(`   \u9519\u8BEF: ${item.error}`);
       });
       const logContent = failedImages.map(
         (item, index) => `${index + 1}. URL: ${item.url}
@@ -832,7 +753,6 @@ ${logContent}`);
         if (!config.path) continue;
         const folder = this.app.vault.getAbstractFileByPath(config.path);
         if (!folder || !(folder instanceof import_obsidian2.TFolder)) {
-          console.warn(`\u6587\u4EF6\u5939\u4E0D\u5B58\u5728: ${config.path}`);
           continue;
         }
         targetFolders.push(folder);
@@ -852,7 +772,6 @@ ${logContent}`);
     new import_obsidian2.Notice("\u5F00\u59CB\u667A\u80FD\u91CD\u547D\u540D\u56FE\u7247...");
     const markdownFiles = this.app.vault.getMarkdownFiles();
     const imageContextMap = /* @__PURE__ */ new Map();
-    console.log("\u76EE\u6807\u6587\u4EF6\u5939:", targetFolders.map((f) => f.path));
     for (const mdFile of markdownFiles) {
       try {
         const content = await this.app.vault.read(mdFile);
@@ -873,7 +792,6 @@ ${logContent}`);
             if (imgPath.startsWith("http")) continue;
             fileImageIndex++;
             if (imgName.length > 20) {
-              console.log(`\u7B14\u8BB0 ${mdFile.path} \u5F15\u7528\u56FE\u7247: ${imgName} (\u5E8F\u53F7: ${fileImageIndex})`);
             }
             const context = this.getImageContext(null, i, mdFile, fileImageIndex);
             if (!imageContextMap.has(imgName)) {
@@ -893,7 +811,6 @@ ${logContent}`);
             }
             fileImageIndex++;
             if (imgName.length > 20) {
-              console.log(`\u7B14\u8BB0 ${mdFile.path} \u5F15\u7528\u56FE\u7247(Wiki): ${imgName} (\u5E8F\u53F7: ${fileImageIndex})`);
             }
             const context = this.getImageContext(null, i, mdFile, fileImageIndex);
             if (!imageContextMap.has(imgName)) {
@@ -911,8 +828,6 @@ ${logContent}`);
       const imageFiles = folder.children.filter((f) => f instanceof import_obsidian2.TFile && this.isImageFile(f.name));
       allImageFiles = allImageFiles.concat(imageFiles);
     }
-    console.log("\u627E\u5230\u7684\u56FE\u7247\u6587\u4EF6:", allImageFiles.map((f) => f.name));
-    console.log("\u5F15\u7528\u6620\u5C04\u7684keys:", Array.from(imageContextMap.keys()));
     for (const imgFile of allImageFiles) {
       const oldName = imgFile.name;
       const ext = oldName.split(".").pop();
@@ -922,13 +837,11 @@ ${logContent}`);
         for (const [key, value] of imageContextMap.entries()) {
           if (key.toLowerCase() === oldName.toLowerCase()) {
             contexts = value;
-            console.log(`\u5927\u5C0F\u5199\u4E0D\u654F\u611F\u5339\u914D: ${oldName} -> ${key}`);
             break;
           }
         }
       }
       if (!contexts || contexts.length === 0) {
-        console.log(`\u8DF3\u8FC7: ${oldName} - \u672A\u5728\u7B14\u8BB0\u4E2D\u627E\u5230\u5F15\u7528`);
         skippedCount++;
         continue;
       }
@@ -937,7 +850,6 @@ ${logContent}`);
       const shareCount = referencingFiles.size;
       let newName = this.generateNameFromContext(context, ext, shareCount);
       if (newName === oldName) {
-        console.log(`\u8DF3\u8FC7: ${oldName} - \u65B0\u540D\u5B57\u4E0E\u65E7\u540D\u5B57\u76F8\u540C: ${newName}`);
         skippedCount++;
         continue;
       }
@@ -951,7 +863,6 @@ ${logContent}`);
         counter++;
       }
       if (uniqueName === oldName) {
-        console.log(`\u8DF3\u8FC7: ${oldName} - \u552F\u4E00\u6027\u68C0\u67E5\u540E\u4E0E\u65E7\u540D\u5B57\u76F8\u540C`);
         skippedCount++;
         continue;
       }
@@ -959,7 +870,6 @@ ${logContent}`);
         await this.app.vault.rename(imgFile, `${imgFolderPath}/${uniqueName}`);
         await this.updateImageReferences(oldName, uniqueName);
         renamedCount++;
-        console.log(`\u91CD\u547D\u540D: ${oldName} -> ${uniqueName}`);
       } catch (error) {
         console.error(`\u91CD\u547D\u540D\u5931\u8D25 ${oldName}:`, error);
         errorCount++;
@@ -1057,7 +967,6 @@ ${logContent}`);
         }
         if (modified) {
           await this.app.vault.modify(mdFile, newContent);
-          console.log(`\u66F4\u65B0\u5F15\u7528: ${mdFile.path}`);
         }
       } catch (error) {
         console.error(`\u66F4\u65B0\u5F15\u7528\u5931\u8D25 ${mdFile.path}:`, error);
@@ -1186,7 +1095,6 @@ ${logContent}`);
         }
         deletedCount++;
         deletedFiles.push(imgFile.name);
-        console.log(`\u5220\u9664: ${imgFile.path}`);
       } catch (error) {
         console.error(`\u5220\u9664\u5931\u8D25 ${imgFile.path}:`, error);
         errorCount++;
@@ -1248,7 +1156,6 @@ ${logContent}`);
   }
   onunload() {
     this.hideActionPanel();
-    console.log("\u6B63\u5728\u5378\u8F7D\u56FE\u7247\u672C\u5730\u5316\u63D2\u4EF6");
   }
 };
 
