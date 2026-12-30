@@ -1,6 +1,6 @@
 {
   "name": "obsidian-image-localizer",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "Download remote images in Markdown notes into local attachments and rewrite links to local paths.",
   "main": "main.js",

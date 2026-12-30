@@ -1,5 +1,9 @@
 # Image Localizer
 
+## English overview
+
+Image Localizer is an Obsidian desktop plugin that scans Markdown notes for remote image links, downloads those images into local attachments, and rewrites the links to local paths. It can also rename images based on the note they appear in, clean up unused images, and detect duplicate images. The plugin uses Node.js APIs and is desktop-only. See [docs/USAGE.md](docs/USAGE.md) for detailed usage.
+
 > Download remote images in Markdown notes into local attachments and rewrite links to local paths.
 
 Obsidian 桌面插件，作者 **Yangheng666（杨衡）**。
@@ -60,6 +64,7 @@ cp manifest.json main.js styles.css "<Vault>/.obsidian/plugins/image-localizer/"
 
 ## 发行版
 
+- [1.1.2](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/1.1.2)：README 增加英文概览，满足社区目录英文描述要求。
 - [1.1.1](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/1.1.1)：合规修复：Release tag 与 manifest 版本对齐、标记桌面端、移除空 `fundingUrl` / 调试日志 / `innerHTML`，并补充 `versions.json`。
 - [v1.1.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.1.0)：TS 源码与 esbuild 构建工程化，修复 `cachedRead` 缺少 `await` 的引用漏判问题。
 - [v1.0.0](https://github.com/Yangheng666/obsidian-image-localizer/releases/tag/v1.0.0)：发布三件套 `manifest.json`、`main.js`、`styles.css`。
